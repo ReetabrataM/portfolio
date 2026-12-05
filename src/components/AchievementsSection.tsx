@@ -1,5 +1,6 @@
 import { Award } from 'lucide-react';
 import { ACHIEVEMENTS } from '../data/portfolio';
+import { ScrollReveal } from './ScrollReveal';
 
 export function AchievementsSection() {
   return (
@@ -24,15 +25,15 @@ export function AchievementsSection() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-          {ACHIEVEMENTS.map((item) => (
-            <div
-              key={item.title}
-              className="rounded-[1.5rem] border p-6 flex flex-col justify-between transition-transform hover:-translate-y-0.5"
-              style={{
-                backgroundColor: 'var(--card)',
-                borderColor: 'var(--hairline)',
-              }}
-            >
+          {ACHIEVEMENTS.map((item, idx) => (
+            <ScrollReveal key={item.title} delayMs={idx * 65}>
+              <div
+                className="h-full rounded-[1.5rem] border p-6 flex flex-col justify-between transition-transform hover:-translate-y-1"
+                style={{
+                  backgroundColor: 'var(--card)',
+                  borderColor: 'var(--hairline)',
+                }}
+              >
               <div>
                 <div className="flex items-center justify-between gap-2 mb-4">
                   <span
@@ -74,7 +75,8 @@ export function AchievementsSection() {
                   </a>
                 </div>
               )}
-            </div>
+              </div>
+            </ScrollReveal>
           ))}
         </div>
       </div>

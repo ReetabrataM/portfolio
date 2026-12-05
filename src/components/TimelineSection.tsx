@@ -1,10 +1,30 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { TIMELINE } from '../data/portfolio';
+import { ScrollReveal } from './ScrollReveal';
 
 export function TimelineSection() {
   const [activeIndex, setActiveIndex] = useState(0);
+  const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
   const activeEntry = TIMELINE[activeIndex];
   const progressPct = ((activeIndex + 1) / TIMELINE.length) * 100;
+
+  useEffect(() => {
+    const observers: IntersectionObserver[] = [];
+    cardRefs.current.forEach((el, idx) => {
+      if (!el) return;
+      const obs = new IntersectionObserver(
+        ([entry]) => {
+          if (entry.isIntersecting) {
+            setActiveIndex(idx);
+          }
+        },
+        { rootMargin: '-35% 0px -45% 0px', threshold: 0.05 },
+      );
+      obs.observe(el);
+      observers.push(obs);
+    });
+    return () => observers.forEach((o) => o.disconnect());
+  }, []);
 
   return (
     <section
@@ -73,16 +93,19 @@ export function TimelineSection() {
             {TIMELINE.map((entry, idx) => {
               const isSelected = idx === activeIndex;
               return (
-                <div
-                  key={`${entry.role}-${idx}`}
-                  onMouseEnter={() => setActiveIndex(idx)}
-                  onClick={() => setActiveIndex(idx)}
-                  className="rounded-[1.75rem] border p-6 md:p-7 transition-all cursor-pointer"
-                  style={{
-                    backgroundColor: 'var(--card)',
-                    borderColor: isSelected ? 'var(--fg)' : 'var(--hairline)',
-                  }}
-                >
+                <ScrollReveal key={`${entry.role}-${idx}`} delayMs={idx * 60}>
+                  <div
+                    ref={(el) => {
+                      cardRefs.current[idx] = el;
+                    }}
+                    onMouseEnter={() => setActiveIndex(idx)}
+                    onClick={() => setActiveIndex(idx)}
+                    className="rounded-[1.75rem] border p-6 md:p-7 transition-all cursor-pointer"
+                    style={{
+                      backgroundColor: 'var(--card)',
+                      borderColor: isSelected ? 'var(--fg)' : 'var(--hairline)',
+                    }}
+                  >
                   <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
                     <div className="flex flex-wrap items-center gap-2">
                       <span
@@ -157,6 +180,7 @@ export function TimelineSection() {
                     ))}
                   </div>
                 </div>
+                </ScrollReveal>
               );
             })}
           </div>

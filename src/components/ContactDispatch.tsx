@@ -15,19 +15,22 @@ export function ContactDispatch() {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [message, setMessage] = useState('');
-  const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'fallback'>('idle');
+  const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error' | 'fallback'>('idle');
+  const [errorMsg, setErrorMsg] = useState('');
+
+  const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID;
+  const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
+  const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
+  const isEmailJsConfigured = Boolean(serviceId && templateId && publicKey);
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     if (!name.trim() || !email.trim() || !message.trim()) return;
 
-    const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID;
-    const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
-    const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
+    setErrorMsg('');
 
-    setStatus('sending');
-
-    if (serviceId && templateId && publicKey) {
+    if (isEmailJsConfigured) {
+      setStatus('sending');
       try {
         await emailjs.send(
           serviceId,
@@ -35,7 +38,9 @@ export function ContactDispatch() {
           {
             from_name: name,
             from_email: email,
+            reply_to: email,
             intent,
+            subject: `[${intent}] Dispatch from ${name}`,
             message,
             to_name: PROFILE.name,
             to_email: PROFILE.email,
@@ -47,8 +52,11 @@ export function ContactDispatch() {
         setEmail('');
         setMessage('');
         return;
-      } catch {
-        // Fall through to mailto fallback if EmailJS keys are invalid/quota-hit
+      } catch (err) {
+        const msg = err instanceof Error ? err.message : 'EmailJS request failed';
+        setErrorMsg(msg);
+        setStatus('error');
+        return;
       }
     }
 
@@ -66,7 +74,7 @@ export function ContactDispatch() {
         <div>
           <div className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.2em] text-[#9e9191]">
             <Sparkles className="w-3.5 h-3.5 text-amber-300" />
-            Direct Dispatch · Powered by EmailJS
+            Direct Dispatch · {isEmailJsConfigured ? 'EmailJS Connected' : 'Mailto / EmailJS Ready'}
           </div>
           <h3 className="text-2xl sm:text-3xl font-semibold tracking-tight mt-1 text-[#e8e4e0]">
             Drop a Postcard in My Inbox
@@ -203,9 +211,14 @@ export function ContactDispatch() {
             Message delivered via EmailJS! I’ll get back to you soon.
           </p>
         )}
+        {status === 'error' && (
+          <p className="text-xs text-rose-400">
+            EmailJS could not send ({errorMsg}). Check your Service ID, Template ID, and Public Key in `.env`, or use the mail app link above.
+          </p>
+        )}
         {status === 'fallback' && (
           <p className="text-xs text-amber-300/90">
-            Opened your default mail client with your dispatch pre-filled!
+            EmailJS keys are not set in `.env` yet, so your default mail app was opened with this dispatch pre-filled.
           </p>
         )}
       </form>

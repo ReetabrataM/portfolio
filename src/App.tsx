@@ -6,6 +6,7 @@ import {
   Check,
   Copy,
   Menu,
+  Send,
   Sparkles,
   X,
 } from 'lucide-react';
@@ -501,21 +502,37 @@ export function App() {
         </div>
       </footer>
 
-      {/* Floating Back to Top Pill */}
-      {scrolled && (
+      {/* Floating Bottom-Right Quick Contact & Back to Top Dock */}
+      <div className="fixed bottom-5 right-5 z-40 flex items-center gap-2.5">
         <a
-          href="#home"
-          aria-label="Back to top"
-          className="fixed bottom-5 right-5 z-40 w-11 h-11 rounded-full border flex items-center justify-center shadow-lg transition-transform hover:-translate-y-0.5"
+          href="#contact"
+          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-xs font-semibold border shadow-xl transition-transform hover:-translate-y-0.5"
           style={{
             backgroundColor: 'var(--btn-bg)',
             color: 'var(--btn-fg)',
             borderColor: 'var(--hairline)',
           }}
         >
-          <ArrowUp className="w-4 h-4" />
+          <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+          <Send className="w-3.5 h-3.5" />
+          Contact
         </a>
-      )}
+
+        {scrolled && (
+          <a
+            href="#home"
+            aria-label="Back to top"
+            className="w-10 h-10 rounded-full border flex items-center justify-center shadow-xl transition-transform hover:-translate-y-0.5"
+            style={{
+              backgroundColor: 'var(--card)',
+              color: 'var(--fg)',
+              borderColor: 'var(--hairline)',
+            }}
+          >
+            <ArrowUp className="w-4 h-4" />
+          </a>
+        )}
+      </div>
 
       {/* Ability Card Modal */}
       <AbilityCardModal open={abilityOpen} onClose={() => setAbilityOpen(false)} />

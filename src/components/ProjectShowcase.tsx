@@ -1,5 +1,6 @@
 import { ArrowUpRight, Code2, Sparkles } from 'lucide-react';
 import { PROJECTS, DOORS, type DisciplineId, type ProjectItem } from '../data/portfolio';
+import { ScrollReveal } from './ScrollReveal';
 
 interface ProjectShowcaseProps {
   activeDiscipline: DisciplineId;
@@ -285,19 +286,19 @@ export function ProjectShowcase({ activeDiscipline, onSelectDiscipline }: Projec
         {/* Stacked Rounded Project Cards */}
         <div className="space-y-8">
           {filtered.map((project, idx) => (
-            <article
-              key={project.id}
-              className="rounded-[2rem] border p-6 sm:p-8 md:p-10 transition-shadow hover:shadow-[0_24px_60px_-28px_rgba(26,24,24,0.22)]"
-              style={{
-                backgroundColor: 'var(--card)',
-                borderColor: 'var(--hairline)',
-              }}
-            >
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-                {/* Left: Studio Display Mockup */}
-                <div className="lg:col-span-5">
-                  <StudioDisplayPreview project={project} />
-                </div>
+            <ScrollReveal key={project.id} delayMs={Math.min(idx * 60, 180)}>
+              <article
+                className="group rounded-[2rem] border p-6 sm:p-8 md:p-10 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_24px_60px_-28px_rgba(26,24,24,0.22)]"
+                style={{
+                  backgroundColor: 'var(--card)',
+                  borderColor: 'var(--hairline)',
+                }}
+              >
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+                  {/* Left: Studio Display Mockup */}
+                  <div className="lg:col-span-5 transition-transform duration-500 group-hover:scale-[1.02]">
+                    <StudioDisplayPreview project={project} />
+                  </div>
 
                 {/* Right: Project Details */}
                 <div className="lg:col-span-7 flex flex-col">
@@ -395,7 +396,8 @@ export function ProjectShowcase({ activeDiscipline, onSelectDiscipline }: Projec
                   )}
                 </div>
               </div>
-            </article>
+              </article>
+            </ScrollReveal>
           ))}
         </div>
       </div>
