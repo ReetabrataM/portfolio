@@ -1,0 +1,130 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #e8e4e0;
+  --bg-hero-top: #eeeae6;
+  --bg-hero-bottom: #d8cdca;
+  --fg: #1a1818;
+  --muted: #857878;
+  --subtle: #b5a8a8;
+  --hairline: #d5cdca;
+  --surface: #ded8d4;
+  --surface-alt: #d3cbc8;
+  --card: #f0ece9;
+  --btn-bg: #1a1818;
+  --btn-fg: #e8e4e0;
+}
+
+html[data-mode="dark"] {
+  --bg: #1a1818;
+  --bg-hero-top: #201d1d;
+  --bg-hero-bottom: #141212;
+  --fg: #e8e4e0;
+  --muted: #9e9191;
+  --subtle: #6e6363;
+  --hairline: #302a2a;
+  --surface: #252121;
+  --surface-alt: #302a2a;
+  --card: #221f1f;
+  --btn-bg: #e8e4e0;
+  --btn-fg: #1a1818;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: "Onest", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background-color: var(--bg);
+  color: var(--fg);
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  color: var(--fg);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* View Transition crossfade for light/dark toggle */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.42s;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Subtle diagonal pattern for About / Timeline section */
+.bg-diagonal-pattern {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 18px,
+    color-mix(in srgb, var(--fg) 3.5%, transparent) 18px,
+    color-mix(in srgb, var(--fg) 3.5%, transparent) 19px
+  );
+}
+
+/* 3D Fluted Door effect */
+.door-perspective {
+  perspective: 1200px;
+}
+
+.door-leaf {
+  transform-origin: left center;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.65s ease;
+  transform-style: preserve-3d;
+}
+
+.door-card:hover .door-leaf,
+.door-card.door-opening .door-leaf {
+  transform: rotateY(-24deg);
+}
+
+.door-card.door-open-full .door-leaf {
+  transform: rotateY(-72deg);
+}
+
+.door-fluting {
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.06) 0px,
+    rgba(255, 255, 255, 0.06) 2px,
+    rgba(0, 0, 0, 0.14) 2px,
+    rgba(0, 0, 0, 0.14) 6px
+  );
+}
+
+/* Flip Calendar 3D animation */
+@keyframes calFlipIn {
+  0% {
+    opacity: 0;
+    transform: rotateX(-55deg) translateY(-6px);
+  }
+  100% {
+    opacity: 1;
+    transform: rotateX(0deg) translateY(0);
+  }
+}
+
+.cal-flip-enter {
+  transform-origin: top center;
+  animation: calFlipIn 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Pull-cord gentle sway */
+@keyframes cordSway {
+  0%, 100% {
+    transform: rotate(-1.2deg);
+  }
+  50% {
+    transform: rotate(1.2deg);
+  }
+}
+
+.cord-sway {
+  transform-origin: top center;
+  animation: cordSway 5s ease-in-out infinite;
+}
+
+.cord-pulled {
+  transform: translateY(18px);
+}
