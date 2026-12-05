@@ -332,12 +332,12 @@ export function App() {
             <div>
               <div className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.18em] text-[#9e9191] mb-4">
                 <span className="w-2 h-2 rounded-full bg-emerald-400" />
-                Available for engineering roles &amp; hackathons
+                Kolkata · Jadavpur University
               </div>
               <h2 className="text-3xl sm:text-5xl font-semibold tracking-tight leading-[1.08] max-w-xl">
-                Need something built?
+                Let’s connect.
                 <br />
-                <span className="text-[#9e9191]">Let’s make it happen.</span>
+                <span className="text-[#9e9191]">Send a direct dispatch.</span>
               </h2>
             </div>
 

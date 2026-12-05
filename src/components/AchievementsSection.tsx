@@ -62,6 +62,18 @@ export function AchievementsSection() {
                   {item.detail}
                 </p>
               </div>
+              {item.certificateUrl && (
+                <div className="mt-4 pt-3 border-t" style={{ borderColor: 'var(--hairline)' }}>
+                  <a
+                    href={item.certificateUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1 text-xs font-semibold underline underline-offset-4 hover:opacity-75"
+                  >
+                    Certificate Doc ↗
+                  </a>
+                </div>
+              )}
             </div>
           ))}
         </div>

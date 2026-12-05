@@ -41,12 +41,15 @@ export interface TimelineEntry {
   summary: string;
   tags: string[];
   link?: string;
+  certificateUrl?: string;
+  featured?: boolean;
 }
 
 export interface AchievementItem {
   title: string;
   detail: string;
   tag: string;
+  certificateUrl?: string;
 }
 
 export const PROFILE = {
@@ -54,12 +57,12 @@ export const PROFILE = {
   firstName: 'Reetabrata',
   badge: 'B.E. IT @ Jadavpur University',
   location: 'Kolkata, West Bengal',
-  availability: 'OPEN TO INTERNSHIPS & COLLABORATIONS',
+  availability: 'B.E. INFORMATION TECHNOLOGY · JADAVPUR UNIVERSITY',
   modeLabel: 'FULL-STACK · AI SYSTEMS · CP',
   email: 'pvt.reetabratam@gmail.com',
   phone: '+91 8617603018',
   github: 'https://github.com/ReetabrataM',
-  linkedin: 'https://www.linkedin.com/in/reetabrata-mandal/',
+  linkedin: 'https://www.linkedin.com/in/reetabrata-mandal-8740bb385/',
   leetcode: 'https://leetcode.com/u/ReetabrataM/',
   codeforces: 'https://codeforces.com/profile/ReetabrataM',
 };
@@ -96,8 +99,8 @@ export const DOORS: DoorItem[] = [
   {
     id: 'fullstack',
     number: '01',
-    label: 'The Engine Room',
-    sublabel: 'Full-Stack, APIs & Real-Time Systems',
+    label: 'Full-Stack Forge',
+    sublabel: 'APIs, Databases & Real-Time Apps',
     bg: '#22304a',
     bgDark: '#1c2840',
     accent: '#d8c39e',
@@ -106,8 +109,8 @@ export const DOORS: DoorItem[] = [
   {
     id: 'ai',
     number: '02',
-    label: 'The Neural Lab',
-    sublabel: 'AI Agents, Gemini & RAG Workflows',
+    label: 'AI & Gemini Lab',
+    sublabel: 'Study Agents, RAG & Classifiers',
     bg: '#4a3540',
     bgDark: '#3f2d37',
     accent: '#e2c7c0',
@@ -116,8 +119,8 @@ export const DOORS: DoorItem[] = [
   {
     id: 'accessibility',
     number: '03',
-    label: 'The Empathy Forge',
-    sublabel: 'Live DOM Accessibility & Cognitive UX',
+    label: 'Web Accessibility',
+    sublabel: 'Live DOM & Cognitive UX',
     bg: '#7a8670',
     bgDark: '#66705d',
     accent: '#e5eadf',
@@ -126,7 +129,7 @@ export const DOORS: DoorItem[] = [
   {
     id: 'campus',
     number: '04',
-    label: 'The Campus Arena',
+    label: 'Campus & Fests',
     sublabel: 'KERNEL ’26, E-Summit JU & JUGS',
     bg: '#a4552c',
     bgDark: '#8c4826',
@@ -206,25 +209,26 @@ export const PROJECTS: ProjectItem[] = [
       'Built a privacy-first Manifest V3 Chrome/Edge extension capturing only URL/title/description metadata on YouTube & Instagram — zero passwords, cookies, or private messages.',
     ],
     stack: ['Node.js', 'PostgreSQL', 'JWT', 'Server-Sent Events', 'Docker', 'Chrome Extension (MV3)'],
-    githubUrl: 'https://github.com/ReetabrataM',
+    githubUrl: 'https://github.com/ReetabrataM/SocialAnalytics',
     mockupTheme: 'safescroll',
   },
   {
     id: 'lucent',
-    category: 'GLOBAL INNOVATION HACKATHON 2026 · PRE-FINALIST',
+    category: 'GLOBAL INNOVATION HACKATHON 2026 · BHARAT ACADEMIX',
     disciplines: ['accessibility', 'ai'],
-    title: 'Lucent V3 — Web Accessibility Engine',
+    title: 'Lucent V3 — Client-Side Web Accessibility Engine',
     tagline: 'Zero-latency client-side accessibility remediation for any website.',
     badge: 'Pre-Finalist · 6-Member Team',
     description:
-      'Built in under a week as a 6-member team: a production-grade browser accessibility engine that remediates live websites via MutationObserver with zero server latency — addressing the 96% of top-1M websites that fail WCAG checks.',
+      'Built in under a week as a 6-member team: a production-grade browser accessibility engine that remediates live websites via MutationObserver with zero server latency — targeting the 1.3B people with disabilities and the 96% of top-1M websites that fail WCAG checks.',
     highlights: [
       'My Contribution (Cognitive Systems): Engineered Bionic Reading typography, ADHD focus rulers, and DOM declutter algorithms to reduce sensory overload for neurodivergent users.',
       'Delivered multimodal Gemini scene grounding, plain-language summaries, and ARIA/alt-text synthesis with a local LRU cache.',
       'Included a full motor suite (Target Gravity snapping, Spasm Guard, Dwell Click, large cursor, focus halo) and voice control via Web Speech NLP.',
     ],
     stack: ['React 19', 'TypeScript', 'Tailwind CSS', 'Vite', 'Chrome Extension (MV3)', 'Gemini API'],
-    githubUrl: 'https://github.com/ReetabrataM',
+    liveUrl: 'https://lucent-v3.vercel.app/',
+    githubUrl: 'https://github.com/tamajit-ghosh-13/LucentV3',
     mockupTheme: 'lucent',
   },
   {
@@ -249,6 +253,19 @@ export const PROJECTS: ProjectItem[] = [
 export const TIMELINE: TimelineEntry[] = [
   {
     year: '2026',
+    period: 'Internship · Remote',
+    role: 'Software Development Intern',
+    org: 'EdiGlobe',
+    location: 'Remote',
+    featured: true,
+    certificateUrl:
+      'https://drive.google.com/drive/folders/1j2G2ErfbRC4vMsmRsjg1lWRAvR7JCHno?usp=sharing',
+    summary:
+      'Designed, developed, and deployed a complete College Management Information System (CMIS) from scratch in a professional environment with real requirements and deadlines — featuring Student Registration & JWT Authentication, Marks & Course Management, Fee Tracking, Faculty Records, Role-Based Access Control, and a responsive reporting dashboard on Vercel + Node.js/Express + MongoDB.',
+    tags: ['React.js + Vite', 'Node.js', 'Express.js', 'MongoDB', 'JWT', 'Vercel'],
+  },
+  {
+    year: '2026',
     period: '2026 — Present',
     role: 'Web Developer, ILLUMINE & KERNEL Tech Team',
     org: 'Department of IT, Jadavpur University',
@@ -256,6 +273,7 @@ export const TIMELINE: TimelineEntry[] = [
     summary:
       'Helped build the official websites for ILLUMINE (the departmental Silver Jubilee reunion at illumine-ju-it.in) and KERNEL 1.0 (kernel.illumine-ju-it.in), JU IT’s flagship annual technical symposium.',
     tags: ['Next.js', 'GSAP', 'Tailwind CSS', 'TypeScript'],
+    link: 'https://illumine-ju-it.in/',
   },
   {
     year: '2026',
@@ -267,16 +285,6 @@ export const TIMELINE: TimelineEntry[] = [
       'Built esummit.juecell.com as a Tech Team Member of E-Cell JU, actively contribute to the Tech Team of JUGS (Jadavpur University Gaming Society), and serve as a Core Member of the ACM Student Chapter, JU.',
     tags: ['esummit.juecell.com', 'JUGS Tech Team', 'ACM JU'],
     link: 'https://esummit.juecell.com',
-  },
-  {
-    year: '2026',
-    period: 'Internship · Remote',
-    role: 'Software Development Intern',
-    org: 'EdiGlobe',
-    location: 'Remote',
-    summary:
-      'Designed, developed, and deployed a full-stack College Management Information System (CMIS) with JWT authentication, RBAC, marks & course management, fee tracking, and reporting dashboards.',
-    tags: ['React + Vite', 'Node.js', 'Express', 'MongoDB', 'JWT'],
   },
   {
     year: '2025',
@@ -305,16 +313,22 @@ export const ACHIEVEMENTS: AchievementItem[] = [
     title: '1st Runner-Up — Analytica’26 Hackathon',
     detail: 'Organised by St. Xavier’s College, Kolkata',
     tag: 'Podium',
+    certificateUrl:
+      'https://drive.google.com/file/d/1Z-Q8kUuRBpLWU4jXHxPoZUWVsx2sDOlo/view?usp=drive_link',
   },
   {
     title: 'Pre-Finalist — Global Innovation Hackathon 2026',
     detail: 'Built Lucent V3 client-side accessibility engine in under a week',
     tag: 'National',
+    certificateUrl:
+      'https://drive.google.com/file/d/1Xz_S8RIBDVMDtH4hlWfJee0lsAZiO8Cx/view?usp=sharing',
   },
   {
     title: 'Finalist — SnapSyntax',
     detail: 'Built a functional website in 2 hours among 100+ competing teams',
     tag: 'Speed Build',
+    certificateUrl:
+      'https://drive.google.com/file/d/19AdG1XOEIgSxD9aUOU_aDdQjp8Yf-dUn/view?usp=sharing',
   },
   {
     title: 'Finalist — Data Drift, Srijan 2026',
@@ -325,6 +339,8 @@ export const ACHIEVEMENTS: AchievementItem[] = [
     title: 'Rank 1312 — IICPC Quantfest’26',
     detail: 'National quantitative & algorithmic programming contest',
     tag: 'Contest',
+    certificateUrl:
+      'https://drive.google.com/file/d/1ZAziwjabcSK04QI4Y3emutvhnbeqe3Tn/view?usp=sharing',
   },
   {
     title: 'LeetCode 500+ · Max Rating 1550 | Codeforces Pupil',

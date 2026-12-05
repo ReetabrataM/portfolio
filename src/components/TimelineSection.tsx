@@ -84,12 +84,25 @@ export function TimelineSection() {
                   }}
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-                    <span
-                      className="text-xs font-medium uppercase tracking-[0.16em]"
-                      style={{ color: 'var(--muted)' }}
-                    >
-                      {entry.period}
-                    </span>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span
+                        className="text-xs font-medium uppercase tracking-[0.16em]"
+                        style={{ color: 'var(--muted)' }}
+                      >
+                        {entry.period}
+                      </span>
+                      {entry.featured && (
+                        <span
+                          className="px-2.5 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-[0.14em]"
+                          style={{
+                            backgroundColor: 'var(--btn-bg)',
+                            color: 'var(--btn-fg)',
+                          }}
+                        >
+                          Featured Internship
+                        </span>
+                      )}
+                    </div>
                     <span className="text-xs" style={{ color: 'var(--muted)' }}>
                       {entry.location}
                     </span>
@@ -100,16 +113,34 @@ export function TimelineSection() {
                     {entry.org}
                   </p>
                   <p className="mt-3 text-sm leading-relaxed opacity-90">{entry.summary}</p>
-                  {entry.link && (
-                    <a
-                      href={entry.link}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-block mt-2 text-xs font-semibold underline underline-offset-4 hover:opacity-75"
-                    >
-                      {entry.link.replace('https://', '')} ↗
-                    </a>
-                  )}
+                  <div className="mt-3 flex flex-wrap gap-3">
+                    {entry.certificateUrl && (
+                      <a
+                        href={entry.certificateUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        onClick={(e) => e.stopPropagation()}
+                        className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold transition-transform hover:-translate-y-0.5"
+                        style={{
+                          backgroundColor: 'var(--btn-bg)',
+                          color: 'var(--btn-fg)',
+                        }}
+                      >
+                        Internship Certificate Docs ↗
+                      </a>
+                    )}
+                    {entry.link && (
+                      <a
+                        href={entry.link}
+                        target="_blank"
+                        rel="noreferrer"
+                        onClick={(e) => e.stopPropagation()}
+                        className="inline-flex items-center text-xs font-semibold underline underline-offset-4 hover:opacity-75"
+                      >
+                        {entry.link.replace('https://', '')} ↗
+                      </a>
+                    )}
+                  </div>
 
                   <div className="mt-4 flex flex-wrap gap-1.5">
                     {entry.tags.map((tag) => (
