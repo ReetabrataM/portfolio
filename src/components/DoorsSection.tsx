@@ -1,5 +1,4 @@
-import { useState } from 'react';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, Cpu, Globe, Layers, Sparkles } from 'lucide-react';
 import { DOORS, type DisciplineId } from '../data/portfolio';
 
 interface DoorsSectionProps {
@@ -7,19 +6,48 @@ interface DoorsSectionProps {
   onSelectDoor: (id: Exclude<DisciplineId, 'all'>) => void;
 }
 
-export function DoorsSection({ activeDiscipline, onSelectDoor }: DoorsSectionProps) {
-  const [openingId, setOpeningId] = useState<string | null>(null);
+const DISCIPLINE_META: Record<
+  Exclude<DisciplineId, 'all'>,
+  {
+    eyebrow: string;
+    highlights: string[];
+    gradient: string;
+    icon: typeof Layers;
+  }
+> = {
+  fullstack: {
+    eyebrow: 'Systems & Architecture',
+    highlights: ['React · Next.js · Node.js', 'MongoDB · PostgreSQL · SSE'],
+    gradient: 'radial-gradient(circle at 80% 15%, rgba(99, 132, 210, 0.22), transparent 60%)',
+    icon: Layers,
+  },
+  ai: {
+    eyebrow: 'Applied Intelligence',
+    highlights: ['Gemini API · RAG · ReetAI', 'Explainable Safety Classifiers'],
+    gradient: 'radial-gradient(circle at 80% 15%, rgba(212, 146, 118, 0.22), transparent 60%)',
+    icon: Sparkles,
+  },
+  accessibility: {
+    eyebrow: 'Inclusive Engineering',
+    highlights: ['MutationObserver · 0ms Latency', 'Bionic Reading & Focus Rulers'],
+    gradient: 'radial-gradient(circle at 80% 15%, rgba(132, 176, 138, 0.22), transparent 60%)',
+    icon: Cpu,
+  },
+  campus: {
+    eyebrow: 'Community & Scale',
+    highlights: ['KERNEL ’26 · 20K+ Footfalls', 'E-Summit JU · JUGS Tech Team'],
+    gradient: 'radial-gradient(circle at 80% 15%, rgba(218, 120, 88, 0.22), transparent 60%)',
+    icon: Globe,
+  },
+};
 
-  const handleDoorClick = (id: Exclude<DisciplineId, 'all'>) => {
-    setOpeningId(id);
+export function DoorsSection({ activeDiscipline, onSelectDoor }: DoorsSectionProps) {
+  const handleSelect = (id: Exclude<DisciplineId, 'all'>) => {
     onSelectDoor(id);
-    window.setTimeout(() => {
-      const el = document.getElementById('projects');
-      if (el) {
-        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
-      window.setTimeout(() => setOpeningId(null), 500);
-    }, 260);
+    const el = document.getElementById('projects');
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
   };
 
   return (
@@ -30,135 +58,147 @@ export function DoorsSection({ activeDiscipline, onSelectDoor }: DoorsSectionPro
     >
       <div className="max-w-6xl mx-auto px-5 md:px-10">
         {/* Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
           <div>
             <p
               className="text-xs uppercase tracking-[0.2em] mb-3"
               style={{ color: 'var(--muted)' }}
             >
-              Selected Disciplines
+              Engineering Pillars
             </p>
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight leading-[1.08]">
-              Magic happens behind
+              Four domains,
               <br />
-              <span style={{ color: 'var(--muted)' }}>the doors.</span>
+              <span style={{ color: 'var(--muted)' }}>built end to end.</span>
             </h2>
           </div>
 
-          {/* 4-dot progress indicator */}
-          <div className="flex items-center gap-2.5">
-            {DOORS.map((door) => {
-              const isSelected = activeDiscipline === door.id;
-              return (
-                <button
-                  key={door.id}
-                  type="button"
-                  onClick={() => handleDoorClick(door.id)}
-                  aria-label={`Filter ${door.label}`}
-                  className="h-2.5 rounded-full transition-all cursor-pointer"
-                  style={{
-                    width: isSelected ? '28px' : '10px',
-                    backgroundColor: isSelected ? 'var(--fg)' : 'var(--subtle)',
-                  }}
-                />
-              );
-            })}
-          </div>
+          <p className="text-sm max-w-sm leading-relaxed" style={{ color: 'var(--muted)' }}>
+            Select a pillar to filter the builds below—from full-stack platforms and Gemini AI
+            workspaces to browser accessibility engines.
+          </p>
         </div>
 
-        {/* 4 Arched Fluted Doors */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-7">
+        {/* Sleek Architectural Bento Pillars */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-5">
           {DOORS.map((door) => {
             const isActive = activeDiscipline === door.id;
-            const isOpening = openingId === door.id;
+            const meta = DISCIPLINE_META[door.id];
+            const Icon = meta.icon;
+
             return (
               <button
                 key={door.id}
                 type="button"
-                onClick={() => handleDoorClick(door.id)}
-                className={`door-card text-left group cursor-pointer focus:outline-none ${
-                  isOpening ? 'door-open-full' : ''
-                }`}
+                onClick={() => handleSelect(door.id)}
+                className="group relative text-left rounded-[1.75rem] border p-6 md:p-7 flex flex-col justify-between min-h-[290px] overflow-hidden transition-all duration-300 hover:-translate-y-1 cursor-pointer focus:outline-none"
+                style={{
+                  backgroundColor: isActive ? 'var(--btn-bg)' : 'var(--card)',
+                  color: isActive ? 'var(--btn-fg)' : 'var(--fg)',
+                  borderColor: isActive ? 'var(--btn-bg)' : 'var(--hairline)',
+                  boxShadow: isActive
+                    ? '0 24px 50px -20px rgba(26, 24, 24, 0.35)'
+                    : '0 8px 24px -18px rgba(26, 24, 24, 0.14)',
+                }}
               >
-                {/* White/Cream Architectural Casing */}
+                {/* Subtle Ambient Gradient */}
                 <div
-                  className="relative rounded-t-[130px] rounded-b-lg p-3 pt-4 border transition-all duration-300"
-                  style={{
-                    backgroundColor: 'var(--card)',
-                    borderColor: isActive ? 'var(--fg)' : 'var(--hairline)',
-                    boxShadow: isActive
-                      ? '0 20px 40px -18px rgba(26, 24, 24, 0.25)'
-                      : '0 8px 24px -16px rgba(26, 24, 24, 0.14)',
-                  }}
-                >
-                  {/* Dark interior reveal behind door */}
-                  <div className="door-perspective relative h-[320px] sm:h-[340px] rounded-t-[118px] rounded-b-sm overflow-hidden bg-[#121010]">
-                    {/* Interior hint visible when door opens */}
-                    <div className="absolute inset-0 flex flex-col items-center justify-center p-5 text-center text-[#e8e4e0]">
-                      <span className="text-[11px] uppercase tracking-[0.2em] text-[#b5a8a8] mb-2">
-                        {door.count} {door.count === 1 ? 'Build' : 'Builds'}
-                      </span>
-                      <span className="text-sm font-medium">{door.sublabel}</span>
-                      <span className="mt-3 inline-flex items-center gap-1 text-xs underline underline-offset-4">
-                        Enter <ArrowUpRight className="w-3.5 h-3.5" />
-                      </span>
-                    </div>
+                  className="pointer-events-none absolute inset-0 opacity-80 transition-opacity duration-300 group-hover:opacity-100"
+                  style={{ background: meta.gradient }}
+                />
 
-                    {/* 3D Fluted Door Leaf */}
-                    <div
-                      className="door-leaf door-fluting absolute inset-0 rounded-t-[118px] rounded-b-sm flex flex-col items-center justify-between py-9 px-5 shadow-inner"
+                {/* Top Row: Index + Arrow */}
+                <div className="relative z-10 flex items-center justify-between">
+                  <div className="flex items-center gap-2.5">
+                    <span
+                      className="w-9 h-9 rounded-2xl border flex items-center justify-center transition-colors"
                       style={{
-                        background: `linear-gradient(160deg, ${door.bg} 0%, ${door.bgDark} 100%)`,
+                        backgroundColor: isActive
+                          ? 'rgba(255,255,255,0.1)'
+                          : 'var(--surface)',
+                        borderColor: isActive
+                          ? 'rgba(255,255,255,0.18)'
+                          : 'var(--hairline)',
                       }}
                     >
-                      {/* Brass Nameplate */}
-                      <div
-                        className="mt-4 px-3.5 py-1.5 rounded-sm border text-center shadow-sm"
-                        style={{
-                          background: 'linear-gradient(135deg, #dcc497 0%, #b59256 100%)',
-                          borderColor: '#f0dfbc',
-                          color: '#1a1818',
-                        }}
-                      >
-                        <div className="text-[9px] font-semibold tracking-[0.2em] uppercase opacity-75">
-                          {door.number}
-                        </div>
-                        <div className="text-xs font-bold tracking-wide uppercase">
-                          {door.label}
-                        </div>
-                      </div>
-
-                      {/* Brass Lever Handle & Keyhole */}
-                      <div className="w-full flex justify-end pr-2 my-auto">
-                        <div className="flex flex-col items-center gap-2">
-                          <div className="relative flex items-center">
-                            <span className="w-3.5 h-7 rounded-full bg-gradient-to-b from-[#e4cda0] to-[#9b7a42] shadow-md" />
-                            <span className="w-7 h-2 -ml-1.5 rounded-r-full bg-gradient-to-r from-[#e4cda0] to-[#b59256] shadow-md" />
-                          </div>
-                          <span className="w-2 h-3 rounded-full bg-[#1a1818]/60 border border-[#e4cda0]/50" />
-                        </div>
-                      </div>
-
-                      {/* Bottom Door Kickplate */}
-                      <div className="w-full">
-                        <p
-                          className="text-[11px] text-center tracking-wide opacity-85"
-                          style={{ color: door.accent }}
-                        >
-                          {door.sublabel}
-                        </p>
-                      </div>
-                    </div>
+                      <Icon className="w-4 h-4" />
+                    </span>
+                    <span
+                      className="text-[11px] font-semibold tracking-[0.2em] uppercase tabular-nums"
+                      style={{
+                        color: isActive ? 'inherit' : 'var(--muted)',
+                        opacity: isActive ? 0.75 : 1,
+                      }}
+                    >
+                      {door.number}
+                    </span>
                   </div>
 
-                  {/* Baseboard Sill */}
-                  <div
-                    className="mt-2.5 h-2.5 rounded-sm border-t"
+                  <span
+                    className="w-8 h-8 rounded-full border flex items-center justify-center transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                     style={{
-                      backgroundColor: 'var(--surface-alt)',
-                      borderColor: 'var(--hairline)',
+                      borderColor: isActive
+                        ? 'rgba(255,255,255,0.2)'
+                        : 'var(--hairline)',
                     }}
-                  />
+                  >
+                    <ArrowUpRight className="w-3.5 h-3.5" />
+                  </span>
+                </div>
+
+                {/* Middle: Eyebrow & Highlights */}
+                <div className="relative z-10 my-6 space-y-2">
+                  <div
+                    className="text-[10px] uppercase tracking-[0.18em] font-medium"
+                    style={{
+                      color: isActive ? 'inherit' : 'var(--muted)',
+                      opacity: isActive ? 0.7 : 1,
+                    }}
+                  >
+                    {meta.eyebrow}
+                  </div>
+                  <div className="space-y-1.5 pt-1">
+                    {meta.highlights.map((line) => (
+                      <div
+                        key={line}
+                        className="text-xs font-medium flex items-center gap-2 opacity-85"
+                      >
+                        <span className="w-1 h-1 rounded-full bg-current opacity-60 shrink-0" />
+                        <span>{line}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Bottom: Title + Build Count */}
+                <div className="relative z-10 pt-4 border-t border-current/10 flex items-end justify-between gap-2">
+                  <div>
+                    <h3 className="text-xl font-semibold tracking-tight leading-snug">
+                      {door.label}
+                    </h3>
+                    <p
+                      className="text-xs mt-1 leading-snug"
+                      style={{
+                        color: isActive ? 'inherit' : 'var(--muted)',
+                        opacity: isActive ? 0.75 : 1,
+                      }}
+                    >
+                      {door.sublabel}
+                    </p>
+                  </div>
+                  <span
+                    className="shrink-0 text-[11px] font-semibold tabular-nums px-2.5 py-1 rounded-full border"
+                    style={{
+                      borderColor: isActive
+                        ? 'rgba(255,255,255,0.2)'
+                        : 'var(--hairline)',
+                      backgroundColor: isActive
+                        ? 'rgba(255,255,255,0.08)'
+                        : 'var(--bg)',
+                    }}
+                  >
+                    {door.count} {door.count === 1 ? 'build' : 'builds'}
+                  </span>
                 </div>
               </button>
             );

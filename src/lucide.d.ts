@@ -15,6 +15,8 @@ declare module 'lucide-react' {
   export const Copy: ComponentType<LucideProps>;
   export const Cpu: ComponentType<LucideProps>;
   export const Github: ComponentType<LucideProps>;
+  export const Globe: ComponentType<LucideProps>;
+  export const Layers: ComponentType<LucideProps>;
   export const Mail: ComponentType<LucideProps>;
   export const Menu: ComponentType<LucideProps>;
   export const Send: ComponentType<LucideProps>;

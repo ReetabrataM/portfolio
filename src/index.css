@@ -63,36 +63,6 @@ body {
   );
 }
 
-/* 3D Fluted Door effect */
-.door-perspective {
-  perspective: 1200px;
-}
-
-.door-leaf {
-  transform-origin: left center;
-  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.65s ease;
-  transform-style: preserve-3d;
-}
-
-.door-card:hover .door-leaf,
-.door-card.door-opening .door-leaf {
-  transform: rotateY(-24deg);
-}
-
-.door-card.door-open-full .door-leaf {
-  transform: rotateY(-72deg);
-}
-
-.door-fluting {
-  background-image: repeating-linear-gradient(
-    90deg,
-    rgba(255, 255, 255, 0.06) 0px,
-    rgba(255, 255, 255, 0.06) 2px,
-    rgba(0, 0, 0, 0.14) 2px,
-    rgba(0, 0, 0, 0.14) 6px
-  );
-}
-
 /* Flip Calendar 3D animation */
 @keyframes calFlipIn {
   0% {
