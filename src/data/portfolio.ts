@@ -109,7 +109,7 @@ export const DOORS: DoorItem[] = [
   {
     id: 'ai',
     number: '02',
-    label: 'AI & Gemini Lab',
+    label: 'Cognitive AI Studio',
     sublabel: 'Study Agents, RAG & Classifiers',
     bg: '#4a3540',
     bgDark: '#3f2d37',

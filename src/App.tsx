@@ -27,6 +27,7 @@ export function App() {
   const [activeDiscipline, setActiveDiscipline] = useState<DisciplineId>('all');
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [localTime, setLocalTime] = useState('');
+  const [pageScrollPct, setPageScrollPct] = useState(0);
 
   useEffect(() => {
     const updateClock = () => {
@@ -47,6 +48,8 @@ export function App() {
   useEffect(() => {
     const onScroll = () => {
       setScrolled(window.scrollY > 90);
+      const docH = document.documentElement.scrollHeight - window.innerHeight;
+      setPageScrollPct(docH > 0 ? Math.min(100, (window.scrollY / docH) * 100) : 0);
     };
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
@@ -94,6 +97,15 @@ export function App() {
 
   return (
     <div className="min-h-screen relative">
+      {/* Top Scroll Progress Hairline */}
+      <div
+        className="fixed top-0 left-0 h-[2.5px] z-50 transition-all duration-75"
+        style={{
+          width: `${pageScrollPct}%`,
+          backgroundColor: 'var(--fg)',
+        }}
+      />
+
       {/* Persistent Hanging Pull-Cord Theme Toggle */}
       <PullCord isDark={isDark} onToggle={toggleTheme} />
 
