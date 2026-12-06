@@ -26,6 +26,7 @@ export function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [abilityOpen, setAbilityOpen] = useState(false);
   const [activeDiscipline, setActiveDiscipline] = useState<DisciplineId>('fullstack');
+  const [highlightedDiscipline, setHighlightedDiscipline] = useState<DisciplineId | null>(null);
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [localTime, setLocalTime] = useState('');
   const [pageScrollPct, setPageScrollPct] = useState(0);
@@ -55,6 +56,22 @@ export function App() {
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
+
+  // Keep all 4 pillars unclicked initially; activate Full-Stack automatically on scrolling down to #projects
+  useEffect(() => {
+    const projectsEl = document.getElementById('projects');
+    if (!projectsEl) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setHighlightedDiscipline((prev) => prev ?? activeDiscipline);
+        }
+      },
+      { threshold: 0.08 },
+    );
+    observer.observe(projectsEl);
+    return () => observer.disconnect();
+  }, [activeDiscipline]);
 
   const toggleTheme = () => {
     const nextDark = !isDark;
@@ -317,16 +334,22 @@ export function App() {
         </div>
       </section>
 
-      {/* 4 ARCHED FLUTED DOORS */}
+      {/* 4 SCULPTURAL 3D MONOLITHS */}
       <DoorsSection
-        activeDiscipline={activeDiscipline}
-        onSelectDoor={(id) => setActiveDiscipline(id)}
+        highlightedDiscipline={highlightedDiscipline}
+        onSelectDoor={(id) => {
+          setActiveDiscipline(id);
+          setHighlightedDiscipline(id);
+        }}
       />
 
       {/* STUDIO DISPLAY PROJECT SHOWCASE */}
       <ProjectShowcase
         activeDiscipline={activeDiscipline}
-        onSelectDiscipline={setActiveDiscipline}
+        onSelectDiscipline={(id) => {
+          setActiveDiscipline(id);
+          setHighlightedDiscipline(id);
+        }}
       />
 
       {/* TIMELINE ("Let's go back in time.") */}

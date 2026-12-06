@@ -292,10 +292,14 @@ export function ProjectShowcase({ activeDiscipline, onSelectDiscipline }: Projec
           </div>
         </div>
 
-        {/* Stacked Rounded Project Cards with 3D Studio Display Hover */}
-        <div key={activeDiscipline} className="space-y-8">
+        {/* Stacked Rounded Project Cards with Alternating 3D Scroll Entrance */}
+        <div key={activeDiscipline} className="space-y-8 overflow-hidden">
           {filtered.map((project, idx) => (
-            <ScrollReveal key={project.id} delayMs={idx * 110}>
+            <ScrollReveal
+              key={project.id}
+              delayMs={idx * 120}
+              variant={idx % 2 === 0 ? 'left' : 'right'}
+            >
               <article
                 className="group rounded-[2rem] border p-6 sm:p-8 md:p-10 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_28px_64px_-28px_rgba(26,24,24,0.28)]"
                 style={{

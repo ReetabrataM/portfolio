@@ -26,7 +26,7 @@ export function AchievementsSection() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
           {ACHIEVEMENTS.map((item, idx) => (
-            <ScrollReveal key={item.title} delayMs={idx * 65}>
+            <ScrollReveal key={item.title} delayMs={idx * 95} variant="pop">
               <div
                 className="h-full rounded-[1.5rem] border p-6 flex flex-col justify-between transition-transform hover:-translate-y-1"
                 style={{

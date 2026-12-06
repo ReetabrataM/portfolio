@@ -93,7 +93,11 @@ export function TimelineSection() {
             {TIMELINE.map((entry, idx) => {
               const isSelected = idx === activeIndex;
               return (
-                <ScrollReveal key={`${entry.role}-${idx}`} delayMs={idx * 60}>
+                <ScrollReveal
+                  key={`${entry.role}-${idx}`}
+                  delayMs={idx * 90}
+                  variant="right"
+                >
                   <div
                     ref={(el) => {
                       cardRefs.current[idx] = el;
