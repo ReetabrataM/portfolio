@@ -4,11 +4,11 @@ import { DOORS, type DisciplineId } from '../data/portfolio';
 
 interface DoorsSectionProps {
   activeDiscipline: DisciplineId;
-  onSelectDoor: (id: Exclude<DisciplineId, 'all'>) => void;
+  onSelectDoor: (id: DisciplineId) => void;
 }
 
 const DISCIPLINE_META: Record<
-  Exclude<DisciplineId, 'all'>,
+  DisciplineId,
   {
     eyebrow: string;
     highlights: string[];
@@ -19,30 +19,30 @@ const DISCIPLINE_META: Record<
 > = {
   fullstack: {
     eyebrow: 'Systems & Architecture',
-    highlights: ['React · Next.js · Node.js', 'MongoDB · PostgreSQL · SSE'],
-    gradient: 'radial-gradient(circle at 80% 15%, rgba(99, 132, 210, 0.22), transparent 60%)',
-    glowColor: 'rgba(99, 132, 210, 0.25)',
+    highlights: ['CMIS · EdiGlobe Internship', 'E-Summit JU · React & Node'],
+    gradient: 'radial-gradient(circle at 80% 15%, rgba(99, 132, 210, 0.24), transparent 60%)',
+    glowColor: 'rgba(99, 132, 210, 0.28)',
     icon: Layers,
   },
   ai: {
     eyebrow: 'Applied Intelligence',
-    highlights: ['Gemini API · RAG · ReetAI', 'Explainable Safety Classifiers'],
-    gradient: 'radial-gradient(circle at 80% 15%, rgba(212, 146, 118, 0.24), transparent 60%)',
-    glowColor: 'rgba(212, 146, 118, 0.25)',
+    highlights: ['Marginalia + ReetAI', 'SafeScroll AI · SIH 2026'],
+    gradient: 'radial-gradient(circle at 80% 15%, rgba(212, 146, 118, 0.26), transparent 60%)',
+    glowColor: 'rgba(212, 146, 118, 0.28)',
     icon: Sparkles,
   },
   accessibility: {
     eyebrow: 'Inclusive Engineering',
-    highlights: ['MutationObserver · 0ms Latency', 'Bionic Reading & Focus Rulers'],
-    gradient: 'radial-gradient(circle at 80% 15%, rgba(132, 176, 138, 0.24), transparent 60%)',
-    glowColor: 'rgba(132, 176, 138, 0.25)',
+    highlights: ['Lucent V3 · Pre-Finalist GIH’26', 'Bionic Reading & Focus Rulers'],
+    gradient: 'radial-gradient(circle at 80% 15%, rgba(132, 176, 138, 0.26), transparent 60%)',
+    glowColor: 'rgba(132, 176, 138, 0.28)',
     icon: Cpu,
   },
   campus: {
     eyebrow: 'Community & Scale',
-    highlights: ['KERNEL ’26 · 20K+ Footfalls', 'E-Summit JU · JUGS Tech Team'],
-    gradient: 'radial-gradient(circle at 80% 15%, rgba(218, 120, 88, 0.24), transparent 60%)',
-    glowColor: 'rgba(218, 120, 88, 0.25)',
+    highlights: ['KERNEL ’26 · 20K+ Footfalls', 'ILLUMINE JU IT · Silver Jubilee'],
+    gradient: 'radial-gradient(circle at 80% 15%, rgba(218, 120, 88, 0.26), transparent 60%)',
+    glowColor: 'rgba(218, 120, 88, 0.28)',
     icon: Globe,
   },
 };
@@ -51,8 +51,16 @@ export function DoorsSection({ activeDiscipline, onSelectDoor }: DoorsSectionPro
   const sectionRef = useRef<HTMLElement | null>(null);
   const [scrollProgress, setScrollProgress] = useState(0);
   const [visible, setVisible] = useState(false);
-  const [mousePos, setMousePos] = useState<{ id: string | null; x: number; y: number }>({
+  const [tilt, setTilt] = useState<{
+    id: string | null;
+    rx: number;
+    ry: number;
+    x: number;
+    y: number;
+  }>({
     id: null,
+    rx: 0,
+    ry: 0,
     x: 0,
     y: 0,
   });
@@ -77,8 +85,7 @@ export function DoorsSection({ activeDiscipline, onSelectDoor }: DoorsSectionPro
         const rect = sectionRef.current.getBoundingClientRect();
         const vh = window.innerHeight;
         const raw = (vh - rect.top) / (vh + rect.height);
-        const clamped = Math.max(0, Math.min(1, raw));
-        setScrollProgress(clamped);
+        setScrollProgress(Math.max(0, Math.min(1, raw)));
       });
     };
 
@@ -91,7 +98,7 @@ export function DoorsSection({ activeDiscipline, onSelectDoor }: DoorsSectionPro
     };
   }, []);
 
-  const handleSelect = (id: Exclude<DisciplineId, 'all'>) => {
+  const handleSelect = (id: DisciplineId) => {
     onSelectDoor(id);
     const el = document.getElementById('projects');
     if (el) {
@@ -99,8 +106,7 @@ export function DoorsSection({ activeDiscipline, onSelectDoor }: DoorsSectionPro
     }
   };
 
-  // Scroll-linked kinetic marquee translation
-  const marqueeOffset = (scrollProgress - 0.5) * -140;
+  const marqueeOffset = (scrollProgress - 0.5) * -170;
 
   return (
     <section
@@ -112,7 +118,7 @@ export function DoorsSection({ activeDiscipline, onSelectDoor }: DoorsSectionPro
       {/* Scroll-Driven Kinetic Background Typographic Strip */}
       <div
         aria-hidden="true"
-        className="pointer-events-none select-none whitespace-nowrap text-[4.5rem] md:text-[7rem] font-semibold tracking-tighter uppercase opacity-[0.035] leading-none mb-6 transition-transform duration-75"
+        className="pointer-events-none select-none whitespace-nowrap text-[4.5rem] md:text-[7.5rem] font-semibold tracking-tighter uppercase opacity-[0.038] leading-none mb-6 transition-transform duration-75"
         style={{ transform: `translate3d(${marqueeOffset}px, 0, 0)` }}
       >
         Full-Stack Forge · Cognitive AI Studio · Web Accessibility · Campus &amp; Fests ·
@@ -131,24 +137,29 @@ export function DoorsSection({ activeDiscipline, onSelectDoor }: DoorsSectionPro
               className="text-xs uppercase tracking-[0.2em] mb-3"
               style={{ color: 'var(--muted)' }}
             >
-              Engineering Pillars
+              Architecture · Intelligence · Craft
             </p>
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight leading-[1.08]">
-              Four domains,
+              Crafted across
               <br />
-              <span style={{ color: 'var(--muted)' }}>built end to end.</span>
+              <span style={{ color: 'var(--muted)' }}>four disciplines.</span>
             </h2>
           </div>
 
           <div className="flex flex-col items-start md:items-end gap-2">
-            <p className="text-sm max-w-sm leading-relaxed md:text-right" style={{ color: 'var(--muted)' }}>
-              Scroll through the pillars or click any domain to filter the Studio Display builds
-              below.
+            <p
+              className="text-sm max-w-sm leading-relaxed md:text-right"
+              style={{ color: 'var(--muted)' }}
+            >
+              Hover to tilt in 3D or select any monolith to jump straight to its builds.
             </p>
-            <div className="flex items-center gap-2 text-[11px] uppercase tracking-[0.16em]" style={{ color: 'var(--muted)' }}>
+            <div
+              className="flex items-center gap-2 text-[11px] uppercase tracking-[0.16em]"
+              style={{ color: 'var(--muted)' }}
+            >
               <span>Scroll Depth</span>
               <div
-                className="w-20 h-1 rounded-full overflow-hidden"
+                className="w-24 h-1 rounded-full overflow-hidden"
                 style={{ backgroundColor: 'var(--surface-alt)' }}
               >
                 <div
@@ -163,16 +174,14 @@ export function DoorsSection({ activeDiscipline, onSelectDoor }: DoorsSectionPro
           </div>
         </div>
 
-        {/* Scroll-Reactive Architectural Pillar Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-5">
+        {/* Sculptural 3D Chamfered Expanding Monoliths */}
+        <div className="flex flex-col lg:flex-row gap-4 md:gap-5 items-stretch">
           {DOORS.map((door, idx) => {
             const isActive = activeDiscipline === door.id;
             const meta = DISCIPLINE_META[door.id];
             const Icon = meta.icon;
-
-            // Subtle alternating scroll parallax offset that settles nicely mid-viewport
-            const wave = (scrollProgress - 0.5) * (idx % 2 === 0 ? -22 : 22);
-            const isHovered = mousePos.id === door.id;
+            const isTilted = tilt.id === door.id;
+            const wave = (scrollProgress - 0.5) * (idx % 2 === 0 ? -18 : 18);
 
             return (
               <button
@@ -181,47 +190,68 @@ export function DoorsSection({ activeDiscipline, onSelectDoor }: DoorsSectionPro
                 onClick={() => handleSelect(door.id)}
                 onMouseMove={(e) => {
                   const rect = e.currentTarget.getBoundingClientRect();
-                  setMousePos({
+                  const px = (e.clientX - rect.left) / rect.width;
+                  const py = (e.clientY - rect.top) / rect.height;
+                  setTilt({
                     id: door.id,
+                    rx: (0.5 - py) * 11,
+                    ry: (px - 0.5) * 11,
                     x: e.clientX - rect.left,
                     y: e.clientY - rect.top,
                   });
                 }}
-                onMouseLeave={() => setMousePos({ id: null, x: 0, y: 0 })}
-                className={`group relative text-left rounded-[1.75rem] border p-6 md:p-7 flex flex-col justify-between min-h-[300px] overflow-hidden transition-all duration-500 hover:-translate-y-1.5 cursor-pointer focus:outline-none ${
-                  visible ? 'opacity-100' : 'opacity-0 translate-y-8'
+                onMouseLeave={() => setTilt({ id: null, rx: 0, ry: 0, x: 0, y: 0 })}
+                className={`group relative text-left p-6 md:p-7 flex flex-col justify-between min-h-[320px] lg:min-h-[370px] overflow-hidden transition-all duration-500 cursor-pointer focus:outline-none ${
+                  isActive ? 'lg:flex-[1.55]' : 'lg:flex-1 lg:hover:flex-[1.35]'
                 }`}
                 style={{
-                  transitionDelay: visible ? `${idx * 70}ms` : '0ms',
-                  transform: visible ? `translate3d(0, ${wave}px, 0)` : undefined,
+                  clipPath:
+                    'polygon(0 0, calc(100% - 26px) 0, 100% 26px, 100% 100%, 26px 100%, 0 calc(100% - 26px))',
+                  transitionDelay: visible ? `${idx * 75}ms` : '0ms',
+                  opacity: visible ? 1 : 0,
+                  transform: visible
+                    ? isTilted
+                      ? `perspective(1000px) rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg) translate3d(0, ${wave - 6}px, 14px)`
+                      : `perspective(1000px) rotateX(0deg) rotateY(0deg) translate3d(0, ${wave}px, 0)`
+                    : 'perspective(1000px) rotateX(12deg) translate3d(0, 40px, -20px)',
                   backgroundColor: isActive ? 'var(--btn-bg)' : 'var(--card)',
                   color: isActive ? 'var(--btn-fg)' : 'var(--fg)',
-                  borderColor: isActive ? 'var(--btn-bg)' : 'var(--hairline)',
                   boxShadow: isActive
-                    ? '0 24px 50px -20px rgba(26, 24, 24, 0.35)'
-                    : '0 8px 24px -18px rgba(26, 24, 24, 0.14)',
+                    ? '0 28px 60px -22px rgba(26, 24, 24, 0.4)'
+                    : '0 10px 28px -18px rgba(26, 24, 24, 0.16)',
                 }}
               >
-                {/* Cursor-Tracking Spotlight Glow */}
-                <div
-                  className="pointer-events-none absolute inset-0 transition-opacity duration-300"
+                {/* Chamfered Hairline Inner Frame */}
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-[1px]"
                   style={{
-                    opacity: isHovered ? 1 : 0,
-                    background: `radial-gradient(240px circle at ${mousePos.x}px ${mousePos.y}px, ${meta.glowColor}, transparent 75%)`,
+                    clipPath:
+                      'polygon(0 0, calc(100% - 25px) 0, 100% 25px, 100% 100%, 25px 100%, 0 calc(100% - 25px))',
+                    border: `1px solid ${isActive ? 'rgba(255,255,255,0.16)' : 'var(--hairline)'}`,
                   }}
                 />
 
-                {/* Subtle Ambient Gradient */}
+                {/* Cursor-Tracking 3D Spotlight Glow */}
+                <div
+                  className="pointer-events-none absolute inset-0 transition-opacity duration-300"
+                  style={{
+                    opacity: isTilted ? 1 : 0,
+                    background: `radial-gradient(260px circle at ${tilt.x}px ${tilt.y}px, ${meta.glowColor}, transparent 75%)`,
+                  }}
+                />
+
+                {/* Ambient Gradient */}
                 <div
                   className="pointer-events-none absolute inset-0 opacity-75 transition-opacity duration-300 group-hover:opacity-100"
                   style={{ background: meta.gradient }}
                 />
 
-                {/* Top Row: Index + Arrow */}
-                <div className="relative z-10 flex items-center justify-between">
-                  <div className="flex items-center gap-2.5">
+                {/* Top Row: Icon + Rotated Vertical Index + Arrow */}
+                <div className="relative z-10 flex items-start justify-between">
+                  <div className="flex items-center gap-3">
                     <span
-                      className="w-9 h-9 rounded-2xl border flex items-center justify-center transition-colors"
+                      className="w-10 h-10 rounded-xl border flex items-center justify-center transition-colors"
                       style={{
                         backgroundColor: isActive
                           ? 'rgba(255,255,255,0.1)'
@@ -234,10 +264,10 @@ export function DoorsSection({ activeDiscipline, onSelectDoor }: DoorsSectionPro
                       <Icon className="w-4 h-4" />
                     </span>
                     <span
-                      className="text-[11px] font-semibold tracking-[0.2em] uppercase tabular-nums"
+                      className="text-[11px] font-semibold tracking-[0.22em] uppercase tabular-nums"
                       style={{
                         color: isActive ? 'inherit' : 'var(--muted)',
-                        opacity: isActive ? 0.75 : 1,
+                        opacity: isActive ? 0.8 : 1,
                       }}
                     >
                       {door.number}
@@ -248,7 +278,7 @@ export function DoorsSection({ activeDiscipline, onSelectDoor }: DoorsSectionPro
                     className="w-8 h-8 rounded-full border flex items-center justify-center transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                     style={{
                       borderColor: isActive
-                        ? 'rgba(255,255,255,0.2)'
+                        ? 'rgba(255,255,255,0.22)'
                         : 'var(--hairline)',
                     }}
                   >
@@ -257,12 +287,12 @@ export function DoorsSection({ activeDiscipline, onSelectDoor }: DoorsSectionPro
                 </div>
 
                 {/* Middle: Eyebrow & Highlights */}
-                <div className="relative z-10 my-6 space-y-2">
+                <div className="relative z-10 my-6 space-y-2.5">
                   <div
-                    className="text-[10px] uppercase tracking-[0.18em] font-medium"
+                    className="text-[10px] uppercase tracking-[0.2em] font-semibold"
                     style={{
                       color: isActive ? 'inherit' : 'var(--muted)',
-                      opacity: isActive ? 0.7 : 1,
+                      opacity: isActive ? 0.72 : 1,
                     }}
                   >
                     {meta.eyebrow}
@@ -271,9 +301,9 @@ export function DoorsSection({ activeDiscipline, onSelectDoor }: DoorsSectionPro
                     {meta.highlights.map((line) => (
                       <div
                         key={line}
-                        className="text-xs font-medium flex items-center gap-2 opacity-85"
+                        className="text-xs font-medium flex items-center gap-2 opacity-90"
                       >
-                        <span className="w-1 h-1 rounded-full bg-current opacity-60 shrink-0" />
+                        <span className="w-1.5 h-[1.5px] bg-current opacity-65 shrink-0" />
                         <span>{line}</span>
                       </div>
                     ))}
@@ -281,7 +311,7 @@ export function DoorsSection({ activeDiscipline, onSelectDoor }: DoorsSectionPro
                 </div>
 
                 {/* Bottom: Title + Build Count */}
-                <div className="relative z-10 pt-4 border-t border-current/10 flex items-end justify-between gap-2">
+                <div className="relative z-10 pt-4 border-t border-current/15 flex items-end justify-between gap-2">
                   <div>
                     <h3 className="text-xl font-semibold tracking-tight leading-snug">
                       {door.label}
@@ -290,7 +320,7 @@ export function DoorsSection({ activeDiscipline, onSelectDoor }: DoorsSectionPro
                       className="text-xs mt-1 leading-snug"
                       style={{
                         color: isActive ? 'inherit' : 'var(--muted)',
-                        opacity: isActive ? 0.75 : 1,
+                        opacity: isActive ? 0.78 : 1,
                       }}
                     >
                       {door.sublabel}

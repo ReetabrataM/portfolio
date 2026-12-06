@@ -25,7 +25,7 @@ export function App() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [abilityOpen, setAbilityOpen] = useState(false);
-  const [activeDiscipline, setActiveDiscipline] = useState<DisciplineId>('all');
+  const [activeDiscipline, setActiveDiscipline] = useState<DisciplineId>('fullstack');
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [localTime, setLocalTime] = useState('');
   const [pageScrollPct, setPageScrollPct] = useState(0);
@@ -403,6 +403,16 @@ export function App() {
                     className="hover:underline"
                   >
                     KERNEL 1.0 (JU IT Tech Fest)
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="https://illumine-ju-it.in/"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="hover:underline"
+                  >
+                    ILLUMINE 2026 (JU IT Reunion)
                   </a>
                 </li>
                 <li>

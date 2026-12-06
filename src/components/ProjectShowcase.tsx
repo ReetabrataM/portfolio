@@ -189,6 +189,30 @@ function StudioDisplayPreview({ project }: { project: ProjectItem }) {
               </div>
             )}
 
+            {project.mockupTheme === 'illumine' && (
+              <div className="w-full h-full bg-[#151218] text-[#f5efe8] p-4 flex flex-col justify-between">
+                <div className="flex items-center justify-between text-[9px]">
+                  <span className="font-bold tracking-wider text-amber-300">ILLUMINE 2026</span>
+                  <span className="px-2 py-0.5 rounded-full bg-amber-400/15 text-amber-200 border border-amber-400/30">
+                    illumine-ju-it.in
+                  </span>
+                </div>
+                <div className="my-auto">
+                  <div className="text-[9px] uppercase tracking-[0.2em] text-amber-300/80 mb-1">
+                    25 Years of JU Information Technology
+                  </div>
+                  <div className="text-xl font-bold tracking-tight leading-tight">
+                    Silver Jubilee Departmental Reunion
+                  </div>
+                </div>
+                <div className="grid grid-cols-3 gap-1.5 text-[8px]">
+                  <div className="rounded bg-white/5 border border-white/10 p-1.5">Alumni Hub</div>
+                  <div className="rounded bg-white/5 border border-white/10 p-1.5">25-Yr Legacy</div>
+                  <div className="rounded bg-white/5 border border-white/10 p-1.5">KERNEL 1.0</div>
+                </div>
+              </div>
+            )}
+
             {project.mockupTheme === 'cmis' && (
               <div className="w-full h-full bg-[#161922] text-[#eceff4] p-4 flex flex-col justify-between">
                 <div className="flex items-center justify-between text-[9px]">
@@ -227,15 +251,12 @@ function StudioDisplayPreview({ project }: { project: ProjectItem }) {
 }
 
 export function ProjectShowcase({ activeDiscipline, onSelectDiscipline }: ProjectShowcaseProps) {
-  const filtered =
-    activeDiscipline === 'all'
-      ? PROJECTS
-      : PROJECTS.filter((p) => p.disciplines.includes(activeDiscipline));
+  const filtered = PROJECTS.filter((p) => p.discipline === activeDiscipline);
 
   return (
     <section id="projects" className="py-16 md:py-24">
       <div className="max-w-6xl mx-auto px-5 md:px-10">
-        {/* Section Header + Filter Pills */}
+        {/* Section Header + Filter Pills (No "All" tab, zero duplicates) */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
           <div>
             <p
@@ -250,18 +271,6 @@ export function ProjectShowcase({ activeDiscipline, onSelectDiscipline }: Projec
           </div>
 
           <div className="flex flex-wrap gap-2">
-            <button
-              type="button"
-              onClick={() => onSelectDiscipline('all')}
-              className="px-4 py-2 rounded-full text-xs font-medium border transition-all cursor-pointer"
-              style={{
-                backgroundColor: activeDiscipline === 'all' ? 'var(--btn-bg)' : 'var(--card)',
-                color: activeDiscipline === 'all' ? 'var(--btn-fg)' : 'var(--fg)',
-                borderColor: 'var(--hairline)',
-              }}
-            >
-              All ({PROJECTS.length})
-            </button>
             {DOORS.map((door) => {
               const active = activeDiscipline === door.id;
               return (
@@ -276,27 +285,27 @@ export function ProjectShowcase({ activeDiscipline, onSelectDiscipline }: Projec
                     borderColor: 'var(--hairline)',
                   }}
                 >
-                  {door.label}
+                  {door.label} ({door.count})
                 </button>
               );
             })}
           </div>
         </div>
 
-        {/* Stacked Rounded Project Cards */}
-        <div className="space-y-8">
+        {/* Stacked Rounded Project Cards with 3D Studio Display Hover */}
+        <div key={activeDiscipline} className="space-y-8">
           {filtered.map((project, idx) => (
-            <ScrollReveal key={project.id} delayMs={Math.min(idx * 60, 180)}>
+            <ScrollReveal key={project.id} delayMs={idx * 110}>
               <article
-                className="group rounded-[2rem] border p-6 sm:p-8 md:p-10 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_24px_60px_-28px_rgba(26,24,24,0.22)]"
+                className="group rounded-[2rem] border p-6 sm:p-8 md:p-10 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_28px_64px_-28px_rgba(26,24,24,0.28)]"
                 style={{
                   backgroundColor: 'var(--card)',
                   borderColor: 'var(--hairline)',
                 }}
               >
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-                  {/* Left: Studio Display Mockup */}
-                  <div className="lg:col-span-5 transition-transform duration-500 group-hover:scale-[1.02]">
+                  {/* Left: 3D Studio Display Mockup */}
+                  <div className="lg:col-span-5 transition-transform duration-500 ease-out group-hover:[transform:perspective(900px)_rotateY(4deg)_rotateX(2deg)_scale(1.02)]">
                     <StudioDisplayPreview project={project} />
                   </div>
 

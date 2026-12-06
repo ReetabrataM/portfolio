@@ -1,4 +1,4 @@
-export type DisciplineId = 'all' | 'fullstack' | 'ai' | 'accessibility' | 'campus';
+export type DisciplineId = 'fullstack' | 'ai' | 'accessibility' | 'campus';
 
 export interface RoleSlide {
   index: string;
@@ -7,7 +7,7 @@ export interface RoleSlide {
 }
 
 export interface DoorItem {
-  id: Exclude<DisciplineId, 'all'>;
+  id: DisciplineId;
   number: string;
   label: string;
   sublabel: string;
@@ -20,7 +20,7 @@ export interface DoorItem {
 export interface ProjectItem {
   id: string;
   category: string;
-  disciplines: Exclude<DisciplineId, 'all'>[];
+  discipline: DisciplineId;
   title: string;
   tagline: string;
   description: string;
@@ -29,7 +29,7 @@ export interface ProjectItem {
   liveUrl?: string;
   githubUrl?: string;
   badge?: string;
-  mockupTheme: 'marginalia' | 'kernel' | 'safescroll' | 'lucent' | 'cmis' | 'esummit';
+  mockupTheme: 'marginalia' | 'kernel' | 'safescroll' | 'lucent' | 'cmis' | 'esummit' | 'illumine';
 }
 
 export interface TimelineEntry {
@@ -100,21 +100,21 @@ export const DOORS: DoorItem[] = [
     id: 'fullstack',
     number: '01',
     label: 'Full-Stack Forge',
-    sublabel: 'APIs, Databases & Real-Time Apps',
+    sublabel: 'APIs, Databases & Production Portals',
     bg: '#22304a',
     bgDark: '#1c2840',
     accent: '#d8c39e',
-    count: 4,
+    count: 2,
   },
   {
     id: 'ai',
     number: '02',
     label: 'Cognitive AI Studio',
-    sublabel: 'Study Agents, RAG & Classifiers',
+    sublabel: 'Study Agents, RAG & Safety Pipelines',
     bg: '#4a3540',
     bgDark: '#3f2d37',
     accent: '#e2c7c0',
-    count: 3,
+    count: 2,
   },
   {
     id: 'accessibility',
@@ -124,13 +124,13 @@ export const DOORS: DoorItem[] = [
     bg: '#7a8670',
     bgDark: '#66705d',
     accent: '#e5eadf',
-    count: 2,
+    count: 1,
   },
   {
     id: 'campus',
     number: '04',
     label: 'Campus & Fests',
-    sublabel: 'KERNEL ’26, E-Summit JU & JUGS',
+    sublabel: 'KERNEL ’26 & ILLUMINE JU IT',
     bg: '#a4552c',
     bgDark: '#8c4826',
     accent: '#f5dfd0',
@@ -140,9 +140,43 @@ export const DOORS: DoorItem[] = [
 
 export const PROJECTS: ProjectItem[] = [
   {
+    id: 'cmis',
+    category: 'INTERNSHIP PRODUCTION BUILD · EDIGLOBE',
+    discipline: 'fullstack',
+    title: 'College Management Information System',
+    tagline: 'End-to-end academic, fee, and faculty portal built from scratch.',
+    badge: 'EdiGlobe Internship',
+    description:
+      'Designed, developed, and deployed a complete College Management Information System (CMIS) from scratch during my Software Development Internship at EdiGlobe under real production requirements and deadlines.',
+    highlights: [
+      'Implemented Student Registration & JWT-secured Authentication with Role-Based Access Control (RBAC).',
+      'Built Student Marks & Course Management, Fee Tracking, Faculty Records, and an administrative reporting dashboard.',
+      'Deployed the React + Vite frontend on Vercel connected to a Node.js/Express REST API and MongoDB.',
+    ],
+    stack: ['React.js', 'Vite', 'Node.js', 'Express.js', 'MongoDB', 'JWT', 'Vercel'],
+    mockupTheme: 'cmis',
+  },
+  {
+    id: 'esummit',
+    category: 'E-CELL JADAVPUR UNIVERSITY · WEB PLATFORM',
+    discipline: 'fullstack',
+    title: 'E-Summit JU — E-Cell Web Portal',
+    tagline: 'Official web platform built as a Tech Team Member of E-Cell, Jadavpur University.',
+    badge: 'E-Cell JU Tech Team',
+    description:
+      'Designed and built the official event portal for E-Summit at Jadavpur University (esummit.juecell.com) as part of the E-Cell Tech Team, enabling speaker showcases, event registrations, and startup competition workflows.',
+    highlights: [
+      'Engineered responsive event schedules, speaker spotlights, and registration flows for JU’s flagship entrepreneurship summit.',
+      'Collaborated with the E-Cell JU Tech Team to deliver fast load times and clean mobile-first navigation.',
+    ],
+    stack: ['React', 'Next.js', 'Tailwind CSS', 'TypeScript'],
+    liveUrl: 'https://esummit.juecell.com',
+    mockupTheme: 'esummit',
+  },
+  {
     id: 'marginalia',
     category: 'AI STUDY PLATFORM · FULL-STACK',
-    disciplines: ['fullstack', 'ai'],
+    discipline: 'ai',
     title: 'Marginalia',
     tagline: 'AI-powered productivity and study workspace with ReetAI.',
     badge: 'Live Product',
@@ -159,45 +193,9 @@ export const PROJECTS: ProjectItem[] = [
     mockupTheme: 'marginalia',
   },
   {
-    id: 'kernel',
-    category: 'FLAGSHIP TECH SYMPOSIUM · WEB PORTAL',
-    disciplines: ['campus', 'fullstack'],
-    title: 'KERNEL 1.0 — JU IT Tech Fest',
-    tagline: 'Official web portal for Jadavpur University IT Dept’s annual tech symposium.',
-    badge: '10K+ Participants · 20K+ Footfalls',
-    description:
-      'Co-built the official cyber-editorial web platform for KERNEL 1.0 (Dec 19–20, 2026), the annual technology symposium of the Department of Information Technology, Jadavpur University, part of the Illumine Silver Jubilee initiatives.',
-    highlights: [
-      'Crafted a high-contrast brutalist dark UI (#050308 void & #E40908 signal crimson) with GSAP ScrollTrigger pinned sections, halftone textures, and an interactive 4-layer orbital core diagram.',
-      'Built dedicated event showcases for 7 flagship competitions: Hack Sangram (12h hackathon), Mogoj Dholai (ICPC-style CP), Data Nilaam (ML auction), Hojohborolo, BGMI & Real Cricket (KRAFTON Campus Tour), and Experience Zone.',
-      'Integrated the React Kolkata × JU workshop schedule, custom spinning gramophone video controller, sponsor tiers (FlutterFlow, Krafton, Unstop), and campus coordinate inquiry hub.',
-    ],
-    stack: ['Next.js', 'React', 'Tailwind CSS', 'GSAP', 'ScrollTrigger', 'TypeScript'],
-    liveUrl: 'https://kernel.illumine-ju-it.in',
-    githubUrl: 'https://github.com/Illumine-Reunion-JU-IT/Kernel-2026',
-    mockupTheme: 'kernel',
-  },
-  {
-    id: 'esummit',
-    category: 'E-CELL JADAVPUR UNIVERSITY · WEB PLATFORM',
-    disciplines: ['campus', 'fullstack'],
-    title: 'E-Summit JU — E-Cell Web Portal',
-    tagline: 'Official web platform built as a Tech Team Member of E-Cell, Jadavpur University.',
-    badge: 'E-Cell JU Tech Team',
-    description:
-      'Designed and built the official event portal for E-Summit at Jadavpur University (esummit.juecell.com) as part of the E-Cell Tech Team, enabling speaker showcases, event registrations, and startup competition workflows.',
-    highlights: [
-      'Engineered responsive event schedules, speaker spotlights, and registration flows for JU’s flagship entrepreneurship summit.',
-      'Collaborated with the E-Cell JU Tech Team to deliver fast load times and clean mobile-first navigation.',
-    ],
-    stack: ['React', 'Next.js', 'Tailwind CSS', 'TypeScript'],
-    liveUrl: 'https://esummit.juecell.com',
-    mockupTheme: 'esummit',
-  },
-  {
     id: 'safescroll',
     category: 'SMART INDIA HACKATHON 2026 · SAFETY PLATFORM',
-    disciplines: ['ai', 'fullstack', 'accessibility'],
+    discipline: 'ai',
     title: 'Social Analytics — SafeScroll AI',
     tagline: 'Event-driven social-media safety & digital-wellbeing platform.',
     badge: 'SIH 2026',
@@ -215,7 +213,7 @@ export const PROJECTS: ProjectItem[] = [
   {
     id: 'lucent',
     category: 'GLOBAL INNOVATION HACKATHON 2026 · BHARAT ACADEMIX',
-    disciplines: ['accessibility', 'ai'],
+    discipline: 'accessibility',
     title: 'Lucent V3 — Client-Side Web Accessibility Engine',
     tagline: 'Zero-latency client-side accessibility remediation for any website.',
     badge: 'Pre-Finalist · 6-Member Team',
@@ -232,21 +230,40 @@ export const PROJECTS: ProjectItem[] = [
     mockupTheme: 'lucent',
   },
   {
-    id: 'cmis',
-    category: 'INTERNSHIP PRODUCTION BUILD · EDIGLOBE',
-    disciplines: ['fullstack'],
-    title: 'College Management Information System',
-    tagline: 'End-to-end academic, fee, and faculty portal built from scratch.',
-    badge: 'EdiGlobe Internship',
+    id: 'kernel',
+    category: 'FLAGSHIP TECH SYMPOSIUM · WEB PORTAL',
+    discipline: 'campus',
+    title: 'KERNEL 1.0 — JU IT Tech Fest',
+    tagline: 'Official web portal for Jadavpur University IT Dept’s annual tech symposium.',
+    badge: '10K+ Participants · 20K+ Footfalls',
     description:
-      'Designed, developed, and deployed a complete College Management Information System (CMIS) from scratch during my Software Development Internship at EdiGlobe under real production requirements and deadlines.',
+      'Co-built the official cyber-editorial web platform for KERNEL 1.0 (Dec 19–20, 2026), the annual technology symposium of the Department of Information Technology, Jadavpur University, part of the Illumine Silver Jubilee initiatives.',
     highlights: [
-      'Implemented Student Registration & JWT-secured Authentication with Role-Based Access Control (RBAC).',
-      'Built Student Marks & Course Management, Fee Tracking, Faculty Records, and an administrative reporting dashboard.',
-      'Deployed the React + Vite frontend on Vercel connected to a Node.js/Express REST API and MongoDB.',
+      'Crafted a high-contrast brutalist dark UI (#050308 void & #E40908 signal crimson) with GSAP ScrollTrigger pinned sections, halftone textures, and an interactive 4-layer orbital core diagram.',
+      'Built dedicated event showcases for 7 flagship competitions: Hack Sangram (12h hackathon), Mogoj Dholai (ICPC-style CP), Data Nilaam (ML auction), Hojohborolo, BGMI & Real Cricket (KRAFTON Campus Tour), and Experience Zone.',
+      'Integrated the React Kolkata × JU workshop schedule, custom spinning gramophone video controller, sponsor tiers (FlutterFlow, Krafton, Unstop), and campus coordinate inquiry hub.',
     ],
-    stack: ['React.js', 'Vite', 'Node.js', 'Express.js', 'MongoDB', 'JWT', 'Vercel'],
-    mockupTheme: 'cmis',
+    stack: ['Next.js', 'React', 'Tailwind CSS', 'GSAP', 'ScrollTrigger', 'TypeScript'],
+    liveUrl: 'https://kernel.illumine-ju-it.in',
+    githubUrl: 'https://github.com/Illumine-Reunion-JU-IT/Kernel-2026',
+    mockupTheme: 'kernel',
+  },
+  {
+    id: 'illumine',
+    category: 'SILVER JUBILEE REUNION · JU IT DEPARTMENT',
+    discipline: 'campus',
+    title: 'ILLUMINE 2026 — JU IT Reunion',
+    tagline: 'Official website for the 25th-anniversary Silver Jubilee reunion of JU IT.',
+    badge: 'ILLUMINE Tech Team',
+    description:
+      'Helped build the official web portal for ILLUMINE (illumine-ju-it.in), celebrating the 25th-anniversary Silver Jubilee reunion of the Department of Information Technology, Jadavpur University — connecting alumni, faculty, and students.',
+    highlights: [
+      'Built responsive alumni registration, batch directory, and Silver Jubilee event itinerary sections.',
+      'Designed cohesive editorial storytelling bridging 25 years of JU IT heritage with KERNEL 1.0 initiatives.',
+    ],
+    stack: ['React', 'Next.js', 'Tailwind CSS', 'TypeScript'],
+    liveUrl: 'https://illumine-ju-it.in/',
+    mockupTheme: 'illumine',
   },
 ];
 

@@ -31,12 +31,15 @@ export function ScrollReveal({ children, delayMs = 0, className = '' }: ScrollRe
   return (
     <div
       ref={ref}
-      className={`transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-        visible
-          ? 'opacity-100 translate-y-0 scale-100'
-          : 'opacity-0 translate-y-7 scale-[0.985]'
-      } ${className}`}
-      style={{ transitionDelay: visible ? `${delayMs}ms` : '0ms' }}
+      className={`transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${className}`}
+      style={{
+        transitionDelay: visible ? `${delayMs}ms` : '0ms',
+        opacity: visible ? 1 : 0,
+        transform: visible
+          ? 'perspective(1100px) rotateX(0deg) translate3d(0, 0, 0) scale(1)'
+          : 'perspective(1100px) rotateX(9deg) translate3d(0, 36px, -24px) scale(0.96)',
+        transformOrigin: 'center bottom',
+      }}
     >
       {children}
     </div>
