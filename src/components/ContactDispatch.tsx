@@ -18,9 +18,9 @@ export function ContactDispatch() {
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error' | 'fallback'>('idle');
   const [errorMsg, setErrorMsg] = useState('');
 
-  const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID;
-  const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
-  const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
+  const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID?.trim();
+  const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID?.trim();
+  const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY?.trim();
   const isEmailJsConfigured = Boolean(serviceId && templateId && publicKey);
 
   const handleSubmit = async (e: FormEvent) => {
@@ -29,19 +29,23 @@ export function ContactDispatch() {
 
     setErrorMsg('');
 
-    if (isEmailJsConfigured) {
+    if (isEmailJsConfigured && serviceId && templateId && publicKey) {
       setStatus('sending');
       try {
+        emailjs.init({ publicKey });
         await emailjs.send(
           serviceId,
           templateId,
           {
-            from_name: name,
-            from_email: email,
-            reply_to: email,
+            name: name.trim(),
+            email: email.trim(),
+            title: `[${intent}] Dispatch from ${name.trim()}`,
+            from_name: name.trim(),
+            from_email: email.trim(),
+            reply_to: email.trim(),
             intent,
-            subject: `[${intent}] Dispatch from ${name}`,
-            message,
+            subject: `[${intent}] Dispatch from ${name.trim()}`,
+            message: message.trim(),
             to_name: PROFILE.name,
             to_email: PROFILE.email,
           },
@@ -52,8 +56,12 @@ export function ContactDispatch() {
         setEmail('');
         setMessage('');
         return;
-      } catch (err) {
-        const msg = err instanceof Error ? err.message : 'EmailJS request failed';
+      } catch (err: unknown) {
+        const emailErr = err as { text?: string; status?: number; message?: string };
+        const msg =
+          emailErr?.text ||
+          emailErr?.message ||
+          (emailErr?.status ? `HTTP ${emailErr.status}` : 'EmailJS request failed');
         setErrorMsg(msg);
         setStatus('error');
         return;
